@@ -1,0 +1,21 @@
+{
+  "name": "Ordox Template API",
+  "version": "1.0.0",
+  "description": "REST API documentation for Ordox Template Backend",
+  "title": "Ordox API Documentation",
+  "url": "http://localhost:3000/be",
+  "header": {
+    "title": "Getting Started",
+    "content": "<h1>Ordox Template API</h1>\n<p>This is the REST API documentation for the Ordox Template Backend. All editor endpoints require authentication via the <code>X-API-Key</code> header.</p>\n<h2>Authentication</h2>\n<p>Include the API key in the request headers:</p>\n<pre><code>X-API-Key: your-api-key-here</code></pre>\n<h2>Base URL</h2>\n<p>All API endpoints are relative to: <code>http://localhost:3000/be</code></p>"
+  },
+  "footer": {
+    "title": "Support",
+    "content": "<p>For support, please contact the development team.</p>"
+  },
+  "sampleUrl": false,
+  "template": {
+    "withCompare": false,
+    "withGenerator": true
+  }
+}
+

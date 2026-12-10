@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+
+      - run: npm ci --prefix backend
+      - run: npm ci --prefix frontend
+      - run: npm test
+      - run: npm exec --prefix frontend -- tsc --noEmit --project frontend/tsconfig.json
+      - run: npm run build
+        env:
+          EXPO_OFFLINE: '1'
+      - name: Smoke-test the Compose stack
+        run: |
+          export PARSE_MASTER_KEY="$(openssl rand -hex 32)"
+          export PARSE_DASHBOARD_USER=ci-operator
+          export PARSE_DASHBOARD_PASS="$(openssl rand -hex 32)"
+          export COOKIE_SESSION_SECRET="$(openssl rand -hex 32)"
+          export EDITOR_API_KEY="$(openssl rand -hex 32)"
+          trap 'docker compose down --volumes' EXIT
+          docker compose up --build --detach
+          curl --fail --silent --show-error --retry 30 --retry-all-errors --retry-delay 2 http://127.0.0.1:3000/be/health
+          curl --fail --silent --show-error --output /dev/null http://127.0.0.1:3000/

@@ -1,0 +1,41 @@
+{
+  "name": "ordox-template",
+  "version": "3.2.2",
+  "description": "Ordox Template - App Builder with Expo, Parse Server, and Editor APIs",
+  "private": true,
+  "scripts": {
+    "install:frontend": "cd frontend && npm ci",
+    "install:backend": "cd backend && npm ci",
+    "install:all": "npm run install:frontend && npm run install:backend",
+    "dev": "cd backend && npm start",
+    "test": "cd backend && npm test",
+    "test:watch": "cd backend && npm run test:watch",
+    "prepare": "husky install",
+    "docker:build": "docker build -t ordox-template .",
+    "docker:up": "docker compose up --build -d",
+    "docker:down": "docker compose down",
+    "docker:stop": "docker compose stop",
+    "docker:restart": "docker compose restart",
+    "docker:logs": "docker compose logs -f",
+    "docker:exec": "docker compose exec app bash",
+    "docker:delete": "docker compose down -v",
+    "build": "npm run build --prefix frontend"
+  },
+  "keywords": [
+    "expo",
+    "react-native",
+    "parse-server",
+    "app-builder"
+  ],
+  "engines": {
+    "node": "^22.13.0"
+  },
+  "devDependencies": {
+    "husky": "^8.0.3"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/imana97/ordox-template.git"
+  }
+}

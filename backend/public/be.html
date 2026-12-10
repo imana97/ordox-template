@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ordox Backend</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .status {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section h2 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .link-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.2s;
+        }
+        .link-item:hover {
+            background: #667eea;
+            color: white;
+            transform: translateX(4px);
+        }
+        .link-item .icon {
+            margin-right: 12px;
+            font-size: 20px;
+        }
+        .link-item .label {
+            flex: 1;
+            font-weight: 500;
+        }
+        .link-item .arrow {
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Ordox Backend</h1>
+        <p class="subtitle">App Builder Template API Server</p>
+        <span class="status">● Online</span>
+        
+        <div class="section">
+            <h2>Backend Services</h2>
+            <div class="links">
+                <a href="/be/api" class="link-item">
+                    <span class="icon">🔌</span>
+                    <span class="label">Parse Server API</span>
+                    <span class="arrow">→</span>
+                </a>
+                <a href="/be/dashboard" class="link-item">
+                    <span class="icon">📊</span>
+                    <span class="label">Parse Dashboard</span>
+                    <span class="arrow">→</span>
+                </a>
+                <a href="/be/editor" class="link-item">
+                    <span class="icon">✏️</span>
+                    <span class="label">Editor API</span>
+                    <span class="arrow">→</span>
+                </a>
+                <a href="/be/health" class="link-item">
+                    <span class="icon">💚</span>
+                    <span class="label">Health Check</span>
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Frontend</h2>
+            <div class="links">
+                <a href="/" class="link-item">
+                    <span class="icon">📱</span>
+                    <span class="label">Expo App</span>
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

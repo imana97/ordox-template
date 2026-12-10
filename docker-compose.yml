@@ -1,0 +1,46 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        EXPO_PUBLIC_PARSE_APP_ID: "${PARSE_APP_ID:-ordox-app}"
+    restart: unless-stopped
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:19007:19007"
+    environment:
+      DATABASE_URL: mongodb://mongodb:27017/ordox-app
+      PARSE_APP_ID: "${PARSE_APP_ID:-ordox-app}"
+      PARSE_MASTER_KEY: "${PARSE_MASTER_KEY:?Set PARSE_MASTER_KEY in .env}"
+      PARSE_MASTER_KEY_IPS: "${PARSE_MASTER_KEY_IPS:-}"
+      PARSE_ALLOW_CLIENT_CLASS_CREATION: "${PARSE_ALLOW_CLIENT_CLASS_CREATION:-false}"
+      PARSE_SERVER_URL: http://localhost:3000/be/api
+      PARSE_DASHBOARD_APP_NAME: "${PARSE_DASHBOARD_APP_NAME:-Ordox App}"
+      PARSE_DASHBOARD_USER: "${PARSE_DASHBOARD_USER:?Set PARSE_DASHBOARD_USER in .env}"
+      PARSE_DASHBOARD_PASS: "${PARSE_DASHBOARD_PASS:?Set PARSE_DASHBOARD_PASS in .env}"
+      PARSE_DASHBOARD_ALLOW_HTTP: "true"
+      COOKIE_SESSION_SECRET: "${COOKIE_SESSION_SECRET:?Set COOKIE_SESSION_SECRET in .env}"
+      EDITOR_API_KEY: "${EDITOR_API_KEY:?Set EDITOR_API_KEY in .env}"
+      EXPO_PUBLIC_ORDOX_EDITOR_ORIGIN: "${EXPO_PUBLIC_ORDOX_EDITOR_ORIGIN:-}"
+    volumes:
+      - frontend_data:/app/frontend
+      - cloud_data:/app/backend/cloud
+
+  mongodb:
+    image: mongo:8
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - mongodb_data:/data/db
+
+volumes:
+  frontend_data:
+  cloud_data:
+  mongodb_data:

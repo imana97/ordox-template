@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Run backend tests before commit
+echo "Running backend tests..."
+cd backend && npm test
+
+# Check exit code
+if [ $? -ne 0 ]; then
+  echo "❌ Tests failed. Please fix the errors before committing."
+  exit 1
+fi
+
+echo "✅ All tests passed!"
+
